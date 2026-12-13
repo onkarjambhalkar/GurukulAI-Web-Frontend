@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+/*
+ * GurukulAI design tokens. These mirror the Figma variables in "GurukulAI — Web App"
+ * (Design system page). Change a value here and in Figma together.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  /* Brand: logo violet, navy and gold */
+  --color-primary-50: #f4eeff;
+  --color-primary-100: #e9deff;
+  --color-primary-200: #d4bfff;
+  --color-primary-300: #b591fd;
+  --color-primary-400: #9358fb;
+  --color-primary-500: #7f36fa;
+  --color-primary-600: #6d1df9;
+  --color-primary-700: #5512d6;
+  --color-primary-800: #430fa8;
+  --color-primary-900: #2f0b78;
+  --color-navy-900: #021653;
+  --color-navy-950: #0b1437;
+  --color-gold-50: #fff6e3;
+  --color-gold-100: #fde9bc;
+  --color-gold-300: #f7c867;
+  --color-gold-500: #f2a727;
+  --color-gold-700: #8f5300;
+
+  /* Cool greys */
+  --color-gray-50: #f7f7fb;
+  --color-gray-100: #f0f1f7;
+  --color-gray-200: #e4e6ef;
+  --color-gray-300: #cbcfdd;
+  --color-gray-400: #9ba1b8;
+  --color-gray-500: #6a7190;
+  --color-gray-600: #475071;
+  --color-gray-700: #343b5c;
+  --color-gray-800: #1e2546;
+  --color-gray-900: #0b1437;
+
+  /* Semantic */
+  --color-ink: #0b1437;
+  --color-ink-2: #475071;
+  --color-ink-3: #6a7190;
+  --color-page: #f7f7fb;
+  --color-card: #ffffff;
+  --color-muted: #f0f1f7;
+  --color-line: #e4e6ef;
+  --color-line-strong: #cbcfdd;
+
+  --color-success: #16a34a;
+  --color-success-subtle: #dcfce7;
+  --color-success-text: #15803d;
+  --color-warning: #d97706;
+  --color-warning-subtle: #fef3c7;
+  --color-warning-text: #b45309;
+  --color-danger: #dc2626;
+  --color-danger-subtle: #fee2e2;
+  --color-danger-text: #b91c1c;
+  --color-info: #2563eb;
+  --color-info-subtle: #dbeafe;
+  --color-info-text: #1d4ed8;
+  --color-review: #c026d3;
+  --color-review-subtle: #fdf4ff;
+
+  /* Mastery bands (spec: Design system › Mastery scale) */
+  --color-band-none: #9ca3af;
+  --color-band-weak: #dc2626;
+  --color-band-developing: #d97706;
+  --color-band-good: #65a30d;
+  --color-band-mastered: #15803d;
+
+  /* Type scale */
+  --text-display: 2.5rem;
+  --text-display--line-height: 3rem;
+  --text-h1: 2rem;
+  --text-h1--line-height: 2.5rem;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 2rem;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body-l--line-height: 1.75rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  /* Shape */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+
+  /* Elevation: soft, navy-tinted */
+  --shadow-card: 0 1px 2px rgb(11 20 55 / 0.04), 0 2px 8px rgb(11 20 55 / 0.04);
+  --shadow-raised: 0 2px 4px rgb(11 20 55 / 0.04), 0 8px 24px rgb(11 20 55 / 0.08);
+  --shadow-dropdown: 0 4px 8px rgb(11 20 55 / 0.06), 0 12px 32px rgb(11 20 55 / 0.12);
+  --shadow-modal: 0 8px 16px rgb(11 20 55 / 0.08), 0 32px 64px rgb(11 20 55 / 0.2);
+
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-slide-up: slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-in-right: slide-in-right 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-in: pop-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes confetti-fall {
+    0% { transform: translate3d(0, -20vh, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(720deg); opacity: 0.9; }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.85) translateY(8px); }
+    60% { opacity: 1; transform: scale(1.03) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-page font-sans text-base text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+  button, [role='button'], a, summary, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--color-primary-100);
+  }
+}
+
+@layer components {
+  .t-display { @apply font-display text-display font-bold tracking-tight; }
+  .t-h1 { @apply font-display text-h1 font-semibold tracking-tight; }
+  .t-h2 { @apply font-display text-h2 font-semibold; }
+  .t-h3 { @apply font-display text-h3 font-semibold; }
+  .t-small { @apply text-sm; }
+  .t-caption { @apply text-caption font-medium; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .bg-brand-gradient { background-image: linear-gradient(135deg, #6d1df9 0%, #3b13b0 45%, #021653 100%); }
+  .bg-brand-soft { background-image: linear-gradient(135deg, #f4eeff 0%, #ffffff 55%, #fff6e3 100%); }
+  .bg-gold-gradient { background-image: linear-gradient(135deg, #f7c867 0%, #f2a727 50%, #e08a0b 100%); }
+
+  .skeleton {
+    background-color: var(--color-gray-100);
+    background-image: linear-gradient(90deg, transparent 0, rgb(255 255 255 / 0.65) 50%, transparent 100%);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+    animation: var(--animate-shimmer);
+  }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: #dfe2ea transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printable pages (invoice, weekly report): print only the document, not the app shell. */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+  .no-print { display: none !important; }
+}
